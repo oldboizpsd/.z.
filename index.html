@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>成為沼澤｜一個關於移動、停留與記憶沉積的攝影網站</title>
+<meta name="description" content="一個以攝影作品為核心的互動式敘事網站。移動時來不及看見，停止後影像才逐漸完整。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/system.css">
+<link rel="stylesheet" href="css/scenes.css">
+</head>
+<body class="preload" data-state="normal">
+
+<!-- ============ 開場聲音詢問 ============ -->
+<div id="sound-gate">
+  <div class="gate-dot"></div>
+  <p>這個網站包含環境聲音。</p>
+  <div class="gate-choices">
+    <button class="gate-btn" id="gate-sound">開啟聲音</button>
+    <button class="gate-btn ghost" id="gate-mute">靜音觀看</button>
+  </div>
+</div>
+
+<!-- ============ 固定介面 ============ -->
+<div class="hud" id="mark">成為沼澤<span>BECOMING SWAMP</span></div>
+<nav class="hud" id="nav" aria-label="章節導覽"></nav>
+<div class="hud" id="progress"><div class="drop"></div></div>
+<div class="hud" id="controls">
+  <button class="ctl on" id="ctl-sound"><span class="ic"></span><span class="lbl">聲音 開</span></button>
+  <button class="ctl" id="ctl-motion"><span class="ic"></span><span class="lbl">減少動態</span></button>
+</div>
+<div class="hud" id="to-top"><button class="ctl" id="to-top-btn">回到頂部 ↑</button></div>
+<div class="hud" id="hint-toast"></div>
+
+<main>
+
+<!-- ======================================================
+     00 ENTRY｜記憶入口
+     ====================================================== -->
+<section class="chapter" id="entry" data-scrub data-mode="sequence" data-screen-label="00 ENTRY">
+  <div class="stage">
+    <div id="entry-photos">
+      <div class="layer" data-idx="0"><img src="images/web/wx_869.webp" alt="玻璃或潮濕表面上密集的水痕，呈現霜白色的紋理。" fetchpriority="high" decoding="async"></div>
+      <div class="layer" data-idx="1"><img src="images/web/wx_870.webp" alt="黑暗中的屋瓦，表面有規律的波紋與反光。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="2"><img src="images/web/wx_871.webp" alt="一道光線掠過排列的屋瓦。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="3"><img src="images/web/wx_917.webp" alt="一條向遠方延伸的拱形長廊。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="4"><img src="images/web/wx_918.webp" alt="帶有光斑與花朵的女性肖像，輪廓模糊。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="5"><img src="images/web/wx_920.webp" alt="圓形視野中，一名人物正在吸菸。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="6"><img src="images/web/wx_921.webp" alt="圓形視野中的一棵孤立棕櫚樹。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="7"><img src="images/web/wx_923.webp" alt="一名人物以雙手遮住臉部。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="8"><img src="images/web/wx_922.webp" alt="斑駁的牆面與一個破損的洞口。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="9"><img src="images/web/wx_924.webp" alt="霧氣中的屋頂與柱狀物。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="10"><img src="images/web/wx_925.webp" alt="剝落的牆面與粗糙的材料。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="11"><img src="images/web/P1012886.webp" alt="臺北車站月臺，停靠的列車與等待中的人物。" loading="lazy" decoding="async"></div>
+    </div>
+    <div id="entry-glow"></div>
+
+    <div class="txt tl" data-at="0.10" data-until="0.34"><p class="line">想起臺灣</p></div>
+    <div class="txt br" data-at="0.18" data-until="0.40"><p class="line dim">我時常想落淚</p></div>
+    <div class="txt bl" data-at="0.46" data-until="0.66"><p class="line">我的呼吸　從沒有風和雨快</p></div>
+    <div class="txt tr" data-at="0.68" data-until="0.84"><p class="line dim">但我從未敢設想，</p></div>
+    <div class="txt cc" data-at="0.86" data-until="1.01">
+      <p class="line"><span class="spaced"><span>它們</span><span>會</span><span>為</span><span>我</span><span>停留</span></span></p>
+    </div>
+
+    <div class="hint"></div>
+    <div id="onboard">
+      <p><span class="k">移動</span>　揭露影像</p>
+      <p><span class="k">停下</span>　影像逐漸完整</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     01 風和雨比呼吸快
+     ====================================================== -->
+<section class="chapter" id="c1" data-scrub data-mode="sequence" data-screen-label="01 風和雨比呼吸快">
+  <div class="stage">
+    <div class="stage-inner">
+      <div class="layer" data-idx="0"><img src="images/web/P1012886.webp" alt="臺北車站月臺，列車與等待中的人群。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="1"><img src="images/web/P1012869.webp" alt="高架橋下，密集的人潮等待著，旁邊有一輛橙色貨車。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="2"><img src="images/web/P9294076.webp" alt="夜間街道上排列著大量機車與汽車，車燈在暗色畫面中發亮。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="3"><img src="images/web/P1012784.webp" alt="車流、招牌與擁擠的街道。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="4"><img src="images/web/P1015115.webp" alt="樓梯與電扶梯構成的機械通道。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="5"><img src="images/web/P1015172.webp" alt="工業設備、吊臂與施工中的城市。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="6"><img src="images/web/P1015360.webp" alt="一輛機車高速掠過自行車道，地面有道路標線。" loading="lazy" decoding="async"></div>
+      <div class="layer" data-idx="7"><img src="images/web/P9294068.webp" alt="暴雨前的厚雲、湖面與一隻白鳥。" loading="lazy" decoding="async"></div>
+      <div class="layer wave-climax" data-idx="8"><img src="images/web/P9273552.webp" alt="大量翻湧的海浪佔滿畫面，泛起白色泡沫。" loading="lazy" decoding="async"></div>
+    </div>
+
+    <div class="chapter-head" style="top:clamp(90px,16vh,180px);bottom:auto;">
+      <span class="chapter-num">01</span>
+      <h2 class="chapter-title">風和雨比呼吸快</h2>
+    </div>
+
+    <div class="txt bl" data-at="0.08" data-until="0.34"><p class="line">我的呼吸從沒有風和雨快</p></div>
+    <div class="txt tr" data-at="0.56" data-until="0.78"><p class="line dim">但我從未敢設想，</p></div>
+    <div class="txt cc" data-at="0.82" data-until="1.01"><p class="line">它們會為我停留</p></div>
+  </div>
+</section>
+
+<!-- ======================================================
+     02 臺北恰恰好
+     ====================================================== -->
+<section class="chapter" id="c2" data-screen-label="02 臺北恰恰好">
+  <header class="c2-head">
+    <span class="chapter-num">02</span>
+    <h2 class="chapter-title" style="margin-top:18px;">臺北恰恰好</h2>
+  </header>
+
+  <div class="flow">
+
+    <!-- 開場：城市屋頂遠景 -->
+    <div class="row full">
+      <div class="frame reveal mono" style="height:90vh;">
+        <img src="images/web/P1012754.webp" alt="低矮的城市屋頂與密集的住宅，遠方有山。" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <!-- 浪漫無處宣洩，可臺北恰恰好 -->
+    <div class="row left">
+      <div class="frame reveal fade-color tall">
+        <img src="images/web/P1012782.webp" alt="夕陽照入街道與建築之間的縫隙。" loading="lazy" decoding="async">
+        <p class="cap"><span class="zh">夕陽照入街道縫隙</span> · P1012782</p>
+      </div>
+      <div class="copy">
+        <p class="line">浪漫無處宣洩，</p>
+        <p class="line">可臺北恰恰好</p>
+      </div>
+    </div>
+
+    <!-- 夜間牆面 / 太空船門面 並置 -->
+    <div class="row pair">
+      <div class="frame reveal fade-color wide">
+        <img src="images/web/P1012810.webp" alt="夜間的牆面、一輛腳踏車與橙色路燈。" loading="lazy" decoding="async">
+        <p class="cap"><span class="zh">夜間牆面與橙色路燈</span> · P1012810</p>
+      </div>
+      <div class="frame reveal fade-color wide">
+        <img src="images/web/P1015208.webp" alt="一座印有 UNIVERSE 字樣的太空船造型門面。" loading="lazy" decoding="async">
+        <p class="cap"><span class="zh">太空船與 UNIVERSE 門面</span> · P1015208</p>
+      </div>
+    </div>
+
+    <!-- 偏愛是後設的 -->
+    <div class="row right">
+      <div class="frame reveal mono wide">
+        <img src="images/web/P1012908.webp" alt="樹下的鵜鶘雕塑與戶外座椅。" loading="lazy" decoding="async">
+        <p class="cap"><span class="zh">樹下的鵜鶘雕塑</span> · P1012908</p>
+      </div>
+      <div class="copy">
+        <p class="line dim">我從未設想過的偏愛，是後設的</p>
+      </div>
+    </div>
+
+    <!-- 霓虹主視覺（停留恢復原色） -->
+    <div class="row full">
+      <div class="frame reveal fade-color" style="height:92vh;">
+        <img src="images/web/P1015197.webp" alt="夜間密集的霓虹招牌與街上的人車。" loading="lazy" decoding="async">
+        <p class="cap" style="position:absolute;left:var(--pad-x);bottom:40px;"><span class="zh">停留，霓虹逐漸恢復原色</span> · P1015197</p>
+      </div>
+    </div>
+
+    <!-- 紅字牆 / 工業紅機具 -->
+    <div class="row pair">
+      <div class="frame reveal fade-color wide">
+        <img src="images/web/P1015209.webp" alt="牆面上的紅色中文字。" loading="lazy" decoding="async">
+        <p class="cap"><span class="zh">牆上的紅色字</span> · P1015209</p>
+      </div>
+      <div class="frame reveal fade-color wide">
+        <img src="images/web/P1015167.webp" alt="工業管線與遠方的紅色施工機具。" loading="lazy" decoding="async">
+        <p class="cap"><span class="zh">工業管線與紅色機具</span> · P1015167</p>
+      </div>
+    </div>
+
+    <!-- 攤販密度（長停留） -->
+    <div class="row full">
+      <div class="frame reveal fade-color" style="height:88vh;">
+        <img src="images/web/P1015344.webp" alt="街邊攤販，擺滿蔬果、玩具與雜物。" loading="lazy" decoding="async">
+        <p class="cap" style="position:absolute;left:var(--pad-x);bottom:40px;"><span class="zh">街邊攤販與生活痕跡</span> · P1015344</p>
+      </div>
+    </div>
+
+    <!-- 臨時設施 / 地面拼貼 / 橙色錐 三圖細節 -->
+    <div class="row detail">
+      <div class="frame reveal fade-color tall">
+        <img src="images/web/P1015385.webp" alt="交通錐與塑膠桶組成的臨時設施。" loading="lazy" decoding="async">
+        <p class="cap"><span class="zh">臨時設施</span> · P1015385</p>
+      </div>
+      <div class="frame reveal fade-color sq">
+        <img src="images/web/P9293978.webp" alt="公園道路中央的一支橙色交通錐。" loading="lazy" decoding="async">
+        <p class="cap"><span class="zh">單一橙色交通錐</span> · P9293978</p>
+      </div>
+    </div>
+
+    <!-- 鯨魚與飛鳥：湖、鳥、遠景 -->
+    <div class="row right">
+      <div class="frame reveal mono wide">
+        <img src="images/web/P9294071.webp" alt="湖泊、鳥群、遠方的山與城市建築。" loading="lazy" decoding="async">
+        <p class="cap"><span class="zh">湖、鳥群與遠方城市</span> · P9294071</p>
+      </div>
+      <div class="copy">
+        <p class="line small">如果有眼淚掉落，</p>
+        <p class="line">那是鯨魚和飛鳥成為朋友的映照</p>
+      </div>
+    </div>
+
+    <div class="row left">
+      <div class="frame reveal mono wide">
+        <img src="images/web/P9294073.webp" alt="一名男子坐在石牆上釣魚。" loading="lazy" decoding="async">
+        <p class="cap"><span class="zh">石牆上的釣魚人</span> · P9294073</p>
+      </div>
+      <div class="copy">
+        <p class="line">它們一起念著屬於浪漫的詩集</p>
+        <p class="line dim">在沒有人打擾的世界</p>
+      </div>
+    </div>
+
+    <!-- 廟宇段落：水平移動組圖 -->
+    <div class="htrack-wrap">
+      <div class="htrack" data-htrack>
+        <div class="frame reveal mono wide"><img src="images/web/PA054351.webp" alt="逆光中的廟宇屋頂、龍與神像剪影。" loading="lazy" decoding="async"></div>
+        <div class="frame reveal fade-color wide"><img src="images/web/PA044165.webp" alt="廟宇內成排的紅色燈籠。" loading="lazy" decoding="async"></div>
+        <div class="frame reveal fade-color tall"><img src="images/web/PA044178.webp" alt="神像的臉部、頭飾與紅色紙帶。" loading="lazy" decoding="async"></div>
+        <div class="frame reveal mono wide"><img src="images/web/PA044172.webp" alt="一位年長女性在廟宇中雙手合十。" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================================================
+     03 空空的世界
+     ====================================================== -->
+<section class="chapter" id="c3" data-screen-label="03 空空的世界">
+
+  <div class="solo">
+    <div class="chapter-head" style="position:relative;left:0;bottom:0;">
+      <span class="chapter-num">03</span>
+      <h2 class="chapter-title" style="margin-top:18px;">空空的世界</h2>
+    </div>
+  </div>
+
+  <div class="solo right">
+    <div class="frame reveal mono" style="max-width:min(900px,80vw);max-height:74vh;aspect-ratio:3/2;">
+      <img src="images/web/P1012762.webp" alt="黑暗的建築中，一扇半圓窗透出單一光源。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt tl"><p class="line dim">在沒有人打擾的世界</p></div>
+  </div>
+
+  <div class="void"></div>
+
+  <div class="solo">
+    <div class="frame reveal mono big">
+      <img src="images/web/P9293894.webp" alt="一座完全無人的網球場，紅土地面空蕩。" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <div class="solo left">
+    <div class="word c"><p class="line">世界空空的</p></div>
+  </div>
+
+  <div class="void"></div>
+
+  <div class="solo">
+    <div class="frame reveal mono big">
+      <img src="images/web/P1015218.webp" alt="排列著不同形式的空椅子。" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <div class="solo">
+    <div class="word c"><p class="line dim">只有音樂與我作伴</p></div>
+  </div>
+
+  <div class="solo left">
+    <div class="frame reveal mono" style="max-width:min(1000px,82vw);max-height:78vh;aspect-ratio:3/2;">
+      <img src="images/web/P1015268.webp" alt="被遺留的沙發與老式琴鍵設備。" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <div class="void tall"></div>
+
+  <!-- 人物正在消失 -->
+  <div class="solo right">
+    <div class="frame reveal mono vanish" style="max-width:min(820px,72vw);max-height:76vh;aspect-ratio:3/2;">
+      <img src="images/web/P1015206.webp" alt="一個失焦晃動的人物。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt tl"><p class="line">真的嗎</p></div>
+  </div>
+
+  <div class="solo">
+    <div class="frame reveal mono vanish" style="max-width:min(780px,70vw);max-height:74vh;aspect-ratio:3/2;">
+      <img src="images/web/P1015705.webp" alt="一名人物的頭部被雨傘遮蔽。" loading="lazy" decoding="async">
+    </div>
+    <div class="word c" style="top:auto;bottom:12vh;transform:translateX(-50%);"><p class="line dim">我懷疑自己</p></div>
+  </div>
+
+  <div class="void tall"></div>
+
+  <div class="solo">
+    <div class="word c"><p class="line" style="font-size:clamp(28px,3vw,52px);">但是</p></div>
+  </div>
+
+  <div class="void"></div>
+
+  <div class="solo left">
+    <div class="frame reveal mono" style="max-width:min(960px,80vw);max-height:76vh;aspect-ratio:3/2;">
+      <img src="images/web/PA054210.webp" alt="收起的陽傘與帆布覆蓋物。" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <div class="solo right">
+    <div class="frame reveal mono" style="max-width:min(960px,80vw);max-height:76vh;aspect-ratio:3/2;">
+      <img src="images/web/PA054347.webp" alt="一輛無人乘坐的卡通造型觀光車。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt tl"><p class="line dim">空空的世界裡</p></div>
+  </div>
+
+  <!-- 人已成為物件 -->
+  <div class="solo">
+    <div class="frame reveal mono big">
+      <img src="images/web/PA054211.webp" alt="三個全白的人形雕塑坐在長椅上。" loading="lazy" decoding="async">
+    </div>
+    <div class="word c" style="top:auto;bottom:10vh;transform:translateX(-50%);"><p class="line">差點我就是一個人</p></div>
+  </div>
+
+  <div class="void"></div>
+
+  <div class="solo">
+    <div class="frame reveal mono" style="max-width:min(1000px,82vw);max-height:76vh;aspect-ratio:3/2;">
+      <img src="images/web/PA054227.webp" alt="路障與告示封閉的城市街道。" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <!-- 月亮結尾 -->
+  <div class="solo">
+    <div class="frame reveal" style="max-width:min(1400px,92vw);max-height:86vh;aspect-ratio:3/2;">
+      <img src="images/web/PA064814.webp" alt="黑色的夜空、月亮與遠處發光的建築。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt cc" style="top:auto;bottom:14vh;transform:translateX(-50%);text-align:center;left:50%;">
+      <p class="line">還好你們都在</p>
+    </div>
+  </div>
+
+  <div class="void"></div>
+</section>
+
+<!-- ======================================================
+     04 還好你們都在
+     ====================================================== -->
+<section class="chapter" id="c4" data-screen-label="04 還好你們都在">
+
+  <div class="single">
+    <div class="chapter-head" style="position:relative;left:0;bottom:0;">
+      <span class="chapter-num">04</span>
+      <h2 class="chapter-title" style="margin-top:18px;">還好你們都在</h2>
+    </div>
+  </div>
+
+  <div class="single">
+    <div class="frame reveal mono" style="max-width:min(900px,78vw);max-height:80vh;aspect-ratio:2/3;">
+      <img src="images/web/P9293938.webp" alt="一位成人與一個孩子一同走向公園深處。" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <!-- 兩張人物照片由左右靠近 -->
+  <div class="meet">
+    <div class="stage">
+      <div class="approach from-l frame mono" style="aspect-ratio:3/2;">
+        <img src="images/web/P9294017.webp" alt="一個孩子在草地上追逐足球。" loading="lazy" decoding="async">
+      </div>
+      <div class="approach from-r frame mono" style="aspect-ratio:3/2;">
+        <img src="images/web/P9294019.webp" alt="兩名孩子在草地上停下並回望。" loading="lazy" decoding="async">
+      </div>
+      <div class="txt cc"><p class="line dim" style="text-shadow:0 2px 30px #000;">差點我就是一個人</p></div>
+    </div>
+  </div>
+
+  <!-- 身體局部：腳與粉紅涼鞋 -->
+  <div class="single">
+    <div class="frame reveal" style="max-width:min(1200px,90vw);max-height:80vh;aspect-ratio:3/2;">
+      <img src="images/web/PA054348.webp" alt="一個孩子的腿與粉紅色涼鞋，旁邊有另一名孩子。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt bl"><p class="line">如果眼淚有溫度</p><p class="line dim">是不是墨水留下的足跡</p></div>
+  </div>
+
+  <div class="single">
+    <div class="frame reveal mono" style="max-width:min(1100px,88vw);max-height:80vh;aspect-ratio:3/2;">
+      <img src="images/web/PA054346.webp" alt="一個孩子指向前方，與成人共同經過街道。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt br"><p class="line small">也終於會被融化</p><p class="line small dim">像雲煙般逝去</p></div>
+  </div>
+
+  <!-- 同行的腳步 -->
+  <div class="single">
+    <div class="frame reveal mono" style="max-width:min(1100px,88vw);max-height:78vh;aspect-ratio:3/2;">
+      <img src="images/web/P9294075.webp" alt="兩名人物並肩走過斑馬線，畫面以下半身與道路線條為主。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt tl"><p class="line">不見蹤跡</p></div>
+  </div>
+
+  <!-- 海浪 / 牛皮紙 / 宜蘭 -->
+  <div class="single">
+    <div class="frame reveal" style="max-width:min(1300px,92vw);max-height:84vh;aspect-ratio:3/2;">
+      <img src="images/web/P9273552.webp" alt="翻湧的海浪與白色泡沫。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt br"><p class="line small dim">只有牛皮紙聽到</p><p class="line">宜蘭浪花的聲音</p></div>
+  </div>
+
+  <!-- 廟宇儀式 -->
+  <div class="single">
+    <div class="frame reveal fade-color" style="max-width:min(1000px,84vw);max-height:80vh;aspect-ratio:3/2;">
+      <img src="images/web/PA044179.webp" alt="儀式的參與者與周圍的人群。" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <!-- 路邊的溫暖 -->
+  <div class="single">
+    <div class="frame reveal fade-color" style="max-width:min(1100px,88vw);max-height:80vh;aspect-ratio:3/2;">
+      <img src="images/web/P1015344.webp" alt="陽光下街邊的攤販與物件。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt bl"><p class="line">臺北的所謂 chill</p><p class="line dim">大抵是路邊也有的溫暖</p></div>
+  </div>
+
+  <!-- 04→05 過渡：陽光、樹影、向上 -->
+  <div class="single">
+    <div class="frame reveal" style="max-width:min(1000px,84vw);max-height:82vh;aspect-ratio:2/3;">
+      <img src="images/web/P9294026.webp" alt="一個穿紅衣的孩子跑向陽光，四周是大片草地。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt tr"><p class="line">陽光　灑下</p><p class="line dim">素描關係可以那樣美</p></div>
+  </div>
+
+  <div class="single">
+    <div class="frame reveal mono" style="max-width:min(1100px,88vw);max-height:80vh;aspect-ratio:3/2;">
+      <img src="images/web/P9293929.webp" alt="坡地、樹影與一根孤立的木柱。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt bl"><p class="line">樹影搖曳</p></div>
+  </div>
+
+  <div class="single">
+    <div class="txt cc" style="position:relative;left:0;top:0;transform:none;text-align:center;max-width:760px;">
+      <p class="line dim">如果思念有聲音</p>
+      <p class="line">筆尖的摩挲似乎還是太輕</p>
+      <p class="line dim">我想是天空不夠靜</p>
+      <p class="line dim">風吹雲朵　跑不停</p>
+    </div>
+  </div>
+
+  <div class="single">
+    <div class="frame reveal mono" style="max-width:min(820px,72vw);max-height:86vh;aspect-ratio:2/3;">
+      <img src="images/web/P1016052.webp" alt="由下向上觀看密集的樹冠。" loading="lazy" decoding="async">
+    </div>
+    <div class="txt tr"><p class="line">於是我向上爬</p><p class="line dim">想著夠到霧與雲與雨</p></div>
+  </div>
+
+  <div class="single">
+    <div class="txt cc" style="position:relative;left:0;top:0;transform:none;text-align:center;max-width:760px;">
+      <p class="line dim">可是原諒我</p>
+      <p class="line">成為不了偉大的人</p>
+      <p class="line" style="font-size:clamp(24px,2.6vw,42px);margin-top:1.2em;">深深陷入泥濘沼澤</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     05 成為沼澤
+     ====================================================== -->
+<section class="chapter" id="c5" data-scrub data-mode="stack" data-screen-label="05 成為沼澤">
+  <div class="stage">
+    <div class="stage-inner">
+      <div class="swamp-layer" id="swamp-water" data-idx="0" style="--o:1;"><img src="images/web/P1016039.webp" alt="水面的反光與扭曲的波紋。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer" data-idx="1" style="--o:0.92;"><img src="images/web/P9294047.webp" alt="被藤蔓與細根纏繞的樹幹。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-screen" data-idx="2" style="--o:0.7;"><img src="images/web/P9294039.webp" alt="垂落的氣根，黑白特寫。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-multiply" data-idx="3" style="--o:0.85;"><img src="images/web/P1015419.webp" alt="粗大的樹枝在黑暗的葉群中延伸。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-multiply" data-idx="4" style="--o:0.7;"><img src="images/web/P1016052.webp" alt="由下向上的密集樹冠。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-overlay" data-idx="5" style="--o:0.55;"><img src="images/web/PA044143.webp" alt="枝幹、鐵皮建築與暗紅色的骨架。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-multiply" data-idx="6" style="--o:0.5;"><img src="images/web/PA054269.webp" alt="斑駁的老牆與黑白壁畫上的生長線條。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-screen" data-idx="7" style="--o:0.32;"><img src="images/web/PA044165.webp" alt="廟宇的紅色燈籠。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-screen" data-idx="8" style="--o:0.28;"><img src="images/web/P1015197.webp" alt="城市的霓虹招牌。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-soft" data-idx="9" style="--o:0.4;"><img src="images/web/PA054275.webp" alt="巨大的紅色貨櫃。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-overlay" data-idx="10" style="--o:0.45;"><img src="images/web/P9294075.webp" alt="同行人物的腳步與道路線條。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-screen" data-idx="11" style="--o:0.3;"><img src="images/web/P9294026.webp" alt="奔跑孩子的紅色衣服。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer" data-idx="12" style="--o:0.9;"><img src="images/web/PA044093.webp" alt="巨大的黑色樹幹遮住黃昏。" loading="lazy" decoding="async"></div>
+      <div class="swamp-layer bm-screen" data-idx="13" style="--o:0.85;"><img src="images/web/PA064814.webp" alt="夜空中的月亮與發光的建築。" loading="lazy" decoding="async"></div>
+    </div>
+
+    <div class="chapter-head" style="top:clamp(90px,16vh,180px);bottom:auto;">
+      <span class="chapter-num">05</span>
+      <h2 class="chapter-title">成為沼澤</h2>
+    </div>
+
+    <div class="txt tl swamp-txt" data-at="0.04" data-until="0.20"><p class="line end-line">於是我</p></div>
+    <div class="txt br swamp-txt" data-at="0.12" data-until="0.28"><p class="line end-line">變成了沼澤</p></div>
+    <div class="txt cc swamp-txt" data-at="0.28" data-until="0.42"><p class="line">流動，固化</p></div>
+    <div class="txt tr swamp-txt" data-at="0.40" data-until="0.54"><p class="line">太陽曬不乾我</p></div>
+    <div class="txt bl swamp-txt" data-at="0.50" data-until="0.64"><p class="line dim">流水帶不走我</p></div>
+    <div class="txt cc swamp-txt" data-at="0.60" data-until="0.72"><p class="line life">生命</p></div>
+    <div class="txt br swamp-txt" data-at="0.70" data-until="0.82"><p class="line dim">陽光下的泡沫</p></div>
+    <div class="txt tl swamp-txt" data-at="0.80" data-until="0.92"><p class="line">於是石頭和我永存著</p></div>
+    <div class="txt cc swamp-txt" data-at="0.90" data-until="1.01"><p class="line end-line">那是帶不走的浪漫詩篇</p></div>
+  </div>
+</section>
+
+<!-- ======================================================
+     尾聲｜獻詞與名單
+     ====================================================== -->
+<section class="chapter" id="epilogue" data-screen-label="尾聲">
+  <div class="epi-spacer"></div>
+</section>
+
+</main>
+
+<!-- 結尾覆蓋層：漸黑 → 打字機獻詞 → 上卷名單 -->
+<div id="ending" aria-hidden="true">
+  <p class="dedication"><span id="ded-text"></span><span class="caret"></span></p>
+  <div class="roll-mask">
+    <div class="roll" id="roll">
+      <p class="roll-title">成為沼澤</p>
+      <p class="role"><span>文字</span>趙趙</p>
+      <p class="role"><span>攝影</span>趙趙</p>
+      <p class="role"><span>互動</span>宸宇</p>
+      <p class="role"><span>編排</span>宸宇</p>
+      <p class="roll-end">○</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/state.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+/* ============================================================
+   成為沼澤 — 介面與場景 / UI & Scenes
+   ============================================================ */
+
+/* ---------- 開場聲音詢問 ---------- */
+#sound-gate {
+  position: fixed; inset: 0; z-index: 200;
+  background: #060606;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 46px; text-align: center;
+  transition: opacity 1400ms ease;
+}
+#sound-gate.gone { opacity: 0; pointer-events: none; }
+#sound-gate .gate-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--text-2);
+  box-shadow: 0 0 24px 6px rgba(230,228,223,0.25);
+  animation: breathe 4.5s ease-in-out infinite;
+}
+#sound-gate p {
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.6vw, 24px);
+  color: var(--text-2);
+  letter-spacing: 0.08em; margin: 0;
+  opacity: 0; animation: fadeUp 1600ms ease 500ms forwards;
+}
+.gate-choices { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: fadeUp 1600ms ease 1100ms forwards; }
+.gate-btn {
+  font-family: var(--sans); font-size: 15px; letter-spacing: 0.1em;
+  color: var(--text-1); background: transparent;
+  border: 1px solid var(--rule); border-radius: 1px;
+  padding: 15px 30px; cursor: pointer;
+  transition: border-color 500ms ease, background 500ms ease, color 500ms ease;
+}
+.gate-btn:hover { border-color: rgba(230,228,223,0.5); background: rgba(255,255,255,0.03); }
+.gate-btn.ghost { color: var(--text-3); }
+
+@keyframes breathe { 0%,100%{ transform: scale(1); opacity:.55 } 50%{ transform: scale(1.5); opacity:1 } }
+@keyframes fadeUp { to { opacity: 1; transform: none; } }
+
+/* ---------- 固定介面 ---------- */
+.hud { position: fixed; z-index: 90; pointer-events: none; }
+.hud * { pointer-events: auto; }
+
+/* 站名（極低調） */
+#mark {
+  top: clamp(20px, 3vh, 34px); left: var(--pad-x);
+  font-family: var(--serif); font-size: 15px; letter-spacing: 0.34em;
+  color: var(--text-2); mix-blend-mode: difference;
+}
+#mark span { display:block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.28em; color: var(--text-3); margin-top: 5px; }
+
+/* 章節導覽（右側） */
+#nav {
+  top: 50%; right: clamp(16px, 2.4vw, 40px);
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 18px;
+}
+#nav .nav-item {
+  display: flex; align-items: center; gap: 14px;
+  justify-content: flex-end;
+  background: none; border: none; cursor: pointer;
+  font-family: var(--mono); color: var(--text-3);
+  transition: color 600ms ease;
+}
+#nav .nav-num { font-size: 12px; letter-spacing: 0.1em; font-weight: 600; }
+#nav .nav-name {
+  font-family: var(--sans); font-size: 13px; letter-spacing: 0.08em;
+  color: var(--text-2);
+  max-width: 0; overflow: hidden; white-space: nowrap;
+  opacity: 0; transition: max-width 700ms ease, opacity 600ms ease;
+}
+#nav .nav-tick { width: 16px; height: 1px; background: var(--rule); transition: width 600ms ease, background 600ms ease; }
+#nav:hover .nav-name, #nav .nav-item.active .nav-name { max-width: 180px; opacity: 1; }
+#nav .nav-item:hover .nav-num, #nav .nav-item.active .nav-num { color: var(--text-1); }
+#nav .nav-item.active .nav-tick { width: 34px; background: var(--text-1); }
+
+/* 進度：下沉的水位光點（右下細線） */
+#progress {
+  top: 0; right: 0; bottom: 0; width: 1px;
+  right: clamp(7px, 0.9vw, 14px);
+  background: linear-gradient(180deg, transparent, var(--rule) 12%, var(--rule) 88%, transparent);
+}
+#progress .drop {
+  position: absolute; left: 50%; top: 0;
+  width: 5px; height: 5px; margin-left: -2.5px; margin-top: -2.5px;
+  border-radius: 50%; background: var(--text-1);
+  box-shadow: 0 0 10px 2px rgba(230,228,223,0.4);
+}
+
+/* 控制：聲音 / 減少動態（左下） */
+#controls {
+  bottom: clamp(18px, 3vh, 30px); left: var(--pad-x);
+  display: flex; gap: 22px; align-items: center;
+}
+.ctl {
+  background: none; border: none; cursor: pointer;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--text-3);
+  display: flex; align-items: center; gap: 9px;
+  transition: color 500ms ease;
+}
+.ctl:hover { color: var(--text-1); }
+.ctl .ic { width: 9px; height: 9px; border-radius: 50%; border: 1px solid currentColor; transition: all 400ms ease; }
+.ctl.on .ic { background: var(--text-1); border-color: var(--text-1); box-shadow: 0 0 8px 1px rgba(230,228,223,0.4); }
+.ctl.on { color: var(--text-1); }
+
+/* 回到頂部（結尾用） */
+#to-top { bottom: clamp(18px,3vh,30px); right: var(--pad-x);
+  opacity: 0; transition: opacity 800ms ease; }
+#to-top.show { opacity: 1; }
+
+/* ============================================================
+   章節容器與 sticky 舞台
+   ============================================================ */
+main { position: relative; z-index: 1; }
+
+.chapter { position: relative; }
+
+.stage {
+  position: sticky; top: 0;
+  height: 100vh; width: 100%;
+  overflow: hidden;
+}
+.stage-inner { position: absolute; inset: 0; }
+
+/* 章節標頭（進入每章時） */
+.chapter-head {
+  position: absolute; z-index: 5;
+  left: var(--pad-x); bottom: clamp(70px, 12vh, 150px);
+  max-width: 70vw;
+}
+.chapter-head .chapter-num { font-size: 14px; display:block; margin-bottom: 18px; }
+/* sticky 舞台中的章節標題：進入時可見，隨進度淡出 */
+.stage .chapter-head { opacity: clamp(0, calc(1.15 - var(--chapter-progress) * 9), 1); }
+.chapter-head .meta { display:block; margin-top: 8px; }
+
+/* 全幅圖層（堆疊） */
+.layer {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 1200ms cubic-bezier(0.22,1,0.36,1);
+}
+.layer.show { opacity: 1; }
+.layer img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 詩句覆蓋層的定位工具 */
+.txt { position: absolute; z-index: 8; max-width: min(620px, 80vw); }
+.txt.bl { left: var(--pad-x); bottom: clamp(80px,14vh,170px); }
+.txt.tl { left: var(--pad-x); top: clamp(90px,16vh,180px); }
+.txt.tr { right: var(--pad-x); top: clamp(90px,16vh,180px); text-align: right; }
+.txt.br { right: var(--pad-x); bottom: clamp(80px,14vh,170px); text-align: right; }
+.txt.cc { left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center; }
+.txt .line + .line { margin-top: 0.55em; }
+
+/* ============================================================
+   00 ENTRY — 手電筒揭露
+   ============================================================ */
+#entry { height: 560vh; background: #060606; }
+#entry .stage { background: #050505; }
+#entry-photos {
+  position: absolute; inset: 0;
+  -webkit-mask: radial-gradient(circle var(--reveal) at var(--mx) var(--my),
+     #000 0%, #000 42%, rgba(0,0,0,0.35) 72%, transparent 100%);
+  mask: radial-gradient(circle var(--reveal) at var(--mx) var(--my),
+     #000 0%, #000 42%, rgba(0,0,0,0.35) 72%, transparent 100%);
+}
+#entry-photos .layer img { filter: blur(var(--entry-blur, 2px)) contrast(1.02); transition: opacity 1400ms ease; }
+/* 微弱的環境光暈跟隨指標 */
+#entry-glow {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(circle 260px at var(--mx) var(--my), rgba(120,130,140,0.06), transparent 70%);
+}
+#entry .hint {
+  position: absolute; left: 50%; bottom: 8vh; transform: translateX(-50%);
+  width: 1px; height: 54px;
+  background: linear-gradient(180deg, transparent, var(--text-3));
+  opacity: 0.5;
+}
+#entry .hint::after {
+  content:""; position:absolute; left:50%; top:0; width:4px;height:4px;margin-left:-2px;border-radius:50%;
+  background: var(--text-1); animation: dropfall 3.4s ease-in-out infinite;
+}
+@keyframes dropfall { 0%{ transform: translateY(0); opacity:0 } 30%{opacity:1} 100%{ transform: translateY(54px); opacity:0 } }
+
+/* ---------- 進場引導（教學「移動 / 停留」） ---------- */
+#onboard {
+  position: absolute; z-index: 9;
+  left: 50%; bottom: clamp(110px, 18vh, 200px); transform: translateX(-50%);
+  text-align: center; pointer-events: none;
+  opacity: 0; transition: opacity 1600ms ease;
+}
+#onboard.show { opacity: 1; }
+#onboard.hide { opacity: 0; }
+#onboard p {
+  margin: 0; font-family: var(--sans); font-weight: 300;
+  font-size: clamp(13px, 1.1vw, 16px); letter-spacing: 0.22em;
+  color: var(--text-3); line-height: 2.1;
+}
+#onboard p .k { color: var(--text-2); }
+
+/* ---------- 章節互動提示 toast ---------- */
+#hint-toast {
+  left: 50%; bottom: clamp(56px, 8vh, 92px); transform: translateX(-50%);
+  pointer-events: none; text-align: center;
+  opacity: 0; transition: opacity 900ms ease;
+}
+#hint-toast.show { opacity: 1; }
+#hint-toast p {
+  margin: 0; font-family: var(--sans); font-weight: 300;
+  font-size: clamp(13px, 1.05vw, 15px); letter-spacing: 0.2em;
+  color: var(--text-2);
+  text-shadow: 0 1px 24px rgba(0,0,0,0.8);
+}
+#hint-toast .dot {
+  display: inline-block; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--text-3); margin: 0 0 4px; opacity: 0.7;
+}
+
+/* ============================================================
+   01 風和雨比呼吸快 — 快速
+   ============================================================ */
+#c1 { height: 640vh; background: var(--bg-0); }
+#c1 .layer img { transform: scale(1.06) translate3d(var(--image-shift),0,0); transition: opacity 700ms ease, transform 900ms ease; }
+#c1 .wave-climax { z-index: 6; }
+
+/* ============================================================
+   02 臺北恰恰好 — 觀看城市（流動排版）
+   ============================================================ */
+#c2 { background: var(--bg-1); padding: var(--gap-chapter) 0; }
+#c2 .c2-head { padding: 0 var(--pad-x) clamp(60px,10vh,120px); max-width: 900px; }
+.flow { display: flex; flex-direction: column; gap: clamp(90px, 16vh, 220px); }
+.flow .row { padding: 0 var(--pad-x); display: grid; gap: clamp(28px,4vw,70px); align-items: center; }
+.row.full { padding: 0; }
+.row.full .frame { width: 100%; height: 86vh; }
+.row.left  { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.row.right { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.row.right .copy { order: -1; }
+.row.pair  { grid-template-columns: 1fr 1fr; }
+.row.detail { grid-template-columns: minmax(0,1fr) minmax(0,0.9fr); justify-content: center; }
+.copy { align-self: center; max-width: 460px; }
+.copy .line { margin-bottom: 0.5em; }
+.frame.tall { aspect-ratio: 3/4; }
+.frame.wide { aspect-ratio: 3/2; }
+.frame.sq { aspect-ratio: 1/1; }
+.frame.port { aspect-ratio: 2/3; }
+
+/* 水平移動段落（廟宇組圖） */
+.htrack-wrap { overflow: hidden; }
+.htrack { display: flex; gap: clamp(24px,3vw,54px); padding: 0 var(--pad-x);
+  will-change: transform; }
+.htrack .frame { flex: 0 0 auto; height: 64vh; }
+.htrack .frame.wide { width: 78vh; }
+.htrack .frame.tall { width: 42vh; }
+
+/* ============================================================
+   03 空空的世界 — 空白與停滯
+   ============================================================ */
+#c3 { background: var(--bg-0); }
+#c3 .void { height: 70vh; }            /* 大片黑色滾動空白 */
+#c3 .void.tall { height: 120vh; }
+.solo { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 12vh var(--pad-x); position: relative; }
+.solo .frame { max-width: min(1100px, 86vw); max-height: 78vh; }
+.solo .frame.big { max-width: min(1500px, 94vw); max-height: 88vh; }
+.solo.left { justify-content: flex-start; }
+.solo.right { justify-content: flex-end; }
+/* 第三章人物：滾動時淡出，停留時回來 */
+.vanish img { opacity: calc(0.18 + var(--idle) * 0.82); transition: opacity 1300ms ease; }
+.solo .word { position: absolute; }
+.solo .word.c { left:50%; top:50%; transform: translate(-50%,-50%); text-align:center; }
+
+/* ============================================================
+   04 還好你們都在 — 重新靠近
+   ============================================================ */
+#c4 { background: var(--bg-1); }
+#c4 .meet { height: 200vh; }
+#c4 .meet .stage { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0; }
+.approach { height: 70vh; align-self: center; transition: transform 1400ms cubic-bezier(0.22,1,0.36,1); }
+.approach.from-l { transform: translateX(calc(-12vw + var(--idle) * 12vw)); }
+.approach.from-r { transform: translateX(calc(12vw - var(--idle) * 12vw)); }
+#c4 .single { min-height: 100vh; display:flex; align-items:center; justify-content:center; padding: 10vh var(--pad-x); position: relative; }
+#c4 .single .frame { max-width: min(1200px,90vw); max-height: 82vh; }
+
+/* ============================================================
+   05 成為沼澤 — 多圖疊合
+   ============================================================ */
+#c5 { height: 1300vh; background: #050505; }
+#c5 .stage { background: #040404; }
+.swamp-layer {
+  position: absolute; inset: -4%;
+  opacity: 0;
+  transition: opacity 1600ms ease;
+  will-change: opacity, transform;
+}
+.swamp-layer img { width: 100%; height: 100%; object-fit: cover; }
+.swamp-layer.show { opacity: var(--o, 1); }
+.swamp-layer.lift img { transform: scale(1.08); transition: transform 4000ms ease; }
+/* 混合模式 */
+.bm-screen { mix-blend-mode: screen; }
+.bm-multiply { mix-blend-mode: multiply; }
+.bm-soft { mix-blend-mode: soft-light; }
+.bm-overlay { mix-blend-mode: overlay; }
+/* 水面底層的緩慢呼吸 */
+#swamp-water img { animation: ripple 14s ease-in-out infinite; }
+@keyframes ripple {
+  0%,100% { transform: scale(1.06) translateY(0); filter: blur(0.4px); }
+  50% { transform: scale(1.1) translateY(-1.2%); filter: blur(1.1px); }
+}
+body.reduce-motion #swamp-water img { animation: none; }
+
+/* ============================================================
+   尾聲｜獻詞與名單
+   ============================================================ */
+#epilogue { height: 170vh; background: #000; }
+#epilogue .epi-spacer { height: 100%; }
+
+#ending {
+  position: fixed; inset: 0; z-index: 150;
+  background: #000;
+  opacity: 0; pointer-events: none;
+  transition: opacity 1800ms ease;
+}
+#ending.show { opacity: 1; }
+
+.dedication {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  margin: 0; max-width: 86vw; text-align: center;
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(20px, 2.2vw, 34px); letter-spacing: 0.12em;
+  color: var(--text-1); white-space: nowrap;
+  transition: opacity 1300ms ease;
+}
+.dedication.fade { opacity: 0; }
+.caret {
+  display: inline-block; width: 2px; height: 1.05em; vertical-align: -0.16em;
+  background: var(--text-2); margin-left: 5px;
+  animation: caretBlink 1.05s steps(1) infinite;
+}
+.caret.done { animation: none; opacity: 0; }
+@keyframes caretBlink { 0%,50% { opacity: 1; } 50.01%,100% { opacity: 0; } }
+
+.roll-mask {
+  position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+          mask: linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%);
+}
+.roll {
+  position: absolute; left: 0; right: 0; top: 100vh;
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(24px, 4vh, 50px); text-align: center;
+}
+.roll.run { animation: rollUp 17s linear forwards; }
+@keyframes rollUp { from { transform: translateY(0); } to { transform: translateY(calc(-100vh - 100%)); } }
+.roll.static { position: absolute; top: 50%; transform: translateY(-50%); animation: none; }
+.roll-title {
+  font-family: var(--serif); font-size: clamp(26px, 3vw, 46px);
+  letter-spacing: 0.2em; color: var(--text-1);
+  margin: 0 0 clamp(18px, 3vh, 38px);
+}
+.role {
+  font-family: var(--sans); font-weight: 300;
+  font-size: clamp(16px, 1.4vw, 22px); letter-spacing: 0.16em;
+  color: var(--text-1); margin: 0;
+  display: flex; gap: 1.3em; align-items: baseline;
+}
+.role span { color: var(--text-3); font-size: 0.8em; letter-spacing: 0.24em; min-width: 3.6em; text-align: right; }
+.roll-end { color: var(--text-3); font-size: 14px; margin-top: clamp(28px, 5vh, 64px); }
+
+#c5 .swamp-txt { z-index: 20; }
+#c5 .end-line { font-size: clamp(26px, 3vw, 52px); }
+#c5 .life { font-size: clamp(30px, 3.4vw, 60px); letter-spacing: 0.1em; }
+
+/* ============================================================
+   響應式
+   ============================================================ */
+@media (max-width: 1023px) {
+  .row.left, .row.right { grid-template-columns: 1fr; }
+  .row.right .copy { order: 0; }
+  .copy { max-width: none; }
+  .row.full .frame { height: 70vh; }
+  #nav { gap: 14px; right: 12px; }
+  #c4 .meet .stage { grid-template-columns: 1fr; gap: 4vh; }
+  .approach { height: 40vh; }
+  .approach.from-l, .approach.from-r { transform: none; }
+}
+
+@media (max-width: 640px) {
+  :root { --fs-lead: clamp(19px, 5.4vw, 26px); }
+  #mark { left: 18px; }
+  #controls { left: 14px; gap: 14px; bottom: 14px; }
+  #to-top { right: 14px; }
+  .row.pair { grid-template-columns: 1fr; }
+  .row.detail { grid-template-columns: 1fr; }
+  .row.full .frame { height: 60vh; }
+  .htrack .frame { height: 44vh; }
+  .htrack .frame.wide { width: 80vw; }
+  .htrack .frame.tall { width: 50vw; }
+  #nav { right: 8px; }
+  #nav .nav-tick { width: 10px; }
+  .txt { max-width: 86vw; }
+  /* 手機底部極細章節導覽改置中右 */
+  .solo .frame { max-width: 92vw; }
+}

@@ -1,0 +1,229 @@
+/* ============================================================
+   成為沼澤 — 設計系統 / Design System
+   色彩、字體、間距、互動狀態變數
+   ============================================================ */
+
+:root {
+  /* ---- 色彩：深色背景 ---- */
+  --bg-0: #090909;
+  --bg-1: #0d0d0d;
+  --bg-2: #111111;
+  --bg-3: #171717;
+  --bg-4: #1c1c1c;
+
+  /* ---- 文字 ---- */
+  --text-1: #e6e4df;   /* 主要文字 */
+  --text-2: #a6a39d;   /* 次要文字 */
+  --text-3: #6e6c68;   /* 弱化資訊 */
+  --rule:   rgba(255, 255, 255, 0.12);
+
+  /* ---- 介面微弱光點 ---- */
+  --glow:   rgba(230, 228, 223, 0.5);
+
+  /* ---- 字體 ---- */
+  --serif: "Noto Serif TC", "Songti TC", "STSong", serif;
+  --sans:  "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --mono:  "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* ---- 字級 ---- */
+  --fs-hero:    clamp(54px, 7vw, 112px);
+  --fs-chapter: clamp(40px, 5vw, 80px);
+  --fs-lead:    clamp(22px, 2vw, 34px);   /* 詩句主行 */
+  --fs-body:    clamp(16px, 1.2vw, 20px);
+  --fs-cap:     13px;
+  --fs-meta:    12px;
+
+  /* ---- 間距 ---- */
+  --pad-x: clamp(28px, 6vw, 140px);
+  --gap-chapter: clamp(100px, 18vh, 260px);
+
+  /* ---- 全站互動狀態變數（由 JS 即時寫入） ---- */
+  --vel: 0;          /* 0..1 移動速度 */
+  --idle: 0;         /* 0..1 停留深度 */
+  --image-blur: 0px;
+  --image-shift: 0px;
+  --image-opacity: 1;
+  --audio-intensity: 0;
+  --chapter-progress: 0;
+
+  /* spotlight 座標（ENTRY） */
+  --mx: 50%;
+  --my: 50%;
+  --reveal: 180px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+img { display: block; max-width: 100%; }
+
+::selection { background: rgba(230,228,223,0.18); }
+
+/* 字體載入前避免巨大重排 */
+.preload * { transition: none !important; }
+
+/* ============================================================
+   排版基礎元素
+   ============================================================ */
+
+.meta {
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.chapter-num {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+
+.chapter-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: var(--fs-chapter);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--text-1);
+  margin: 0;
+}
+
+/* 詩句行：預設隱藏，停留後浮現 */
+.line {
+  font-family: var(--serif);
+  font-size: var(--fs-lead);
+  letter-spacing: 0.05em;
+  line-height: 1.75;
+  color: var(--text-1);
+  margin: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(6px);
+  transition:
+    opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  text-wrap: pretty;
+}
+.line.is-in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0px);
+}
+/* scroll-scrub 控制的詩句：容器取得 is-in 時，揭露其中的詩句行 */
+[data-at].is-in .line {
+  opacity: 1;
+  transform: none;
+  filter: blur(0px);
+}
+/* 疊在影像上的詩句：保護可讀性 */
+.txt .line { text-shadow: 0 1px 28px rgba(0,0,0,0.7), 0 0 2px rgba(0,0,0,0.4); }
+/* 次要文字色的行 */
+.line.dim { color: var(--text-2); font-size: clamp(18px,1.5vw,26px); }
+.line.small { font-size: clamp(17px,1.3vw,22px); color: var(--text-2); }
+
+/* 拉開字距的句子（它們 會 為 我 停留） */
+.spaced {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.1em 1.4em;
+}
+.spaced span { display: inline-block; }
+
+/* 圖片說明 */
+.cap {
+  font-family: var(--mono);
+  font-size: var(--fs-cap);
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  margin-top: 14px;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.cap .zh { font-family: var(--sans); letter-spacing: 0.04em; }
+
+/* ============================================================
+   圖片框：保留原始長寬比，狀態驅動的模糊與偏移
+   ============================================================ */
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-1);
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* 由全站狀態驅動：移動時方向性模糊 + 偏移 */
+  filter: blur(var(--image-blur)) saturate(var(--mono-sat, 1));
+  transform: translate3d(var(--image-shift), 0, 0) scale(var(--img-scale, 1.02));
+  transition:
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter, transform;
+}
+
+/* 進場前的低解析模糊預覽感（淡入後移除） */
+.frame.reveal img { opacity: 0; transition: opacity 1200ms ease, filter 900ms ease, transform 1100ms ease; }
+.frame.reveal.is-in img { opacity: 1; }
+
+/* 黑白 / 選擇性色彩 */
+.mono img { filter: grayscale(1) blur(var(--image-blur)) contrast(1.02); }
+.mono.warm img { filter: grayscale(0.82) blur(var(--image-blur)); }
+
+/* 停留時恢復原色（第二章 hover / idle） */
+.fade-color img {
+  filter: grayscale(calc(0.92 - var(--idle) * 0.92)) blur(var(--image-blur));
+  transition: filter 1100ms ease;
+}
+@media (hover: hover) {
+  .fade-color:hover img { filter: grayscale(0) blur(0px) !important; transform: scale(1.02) !important; }
+  .fade-color:hover .cap { opacity: 1; }
+}
+
+/* 漸層保護，讓邊緣文字可讀 */
+.scrim::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(9,9,9,0.55) 100%);
+  pointer-events: none;
+}
+.scrim-top::after {
+  background: linear-gradient(180deg, rgba(9,9,9,0.6) 0%, transparent 45%);
+}
+
+/* ============================================================
+   減少動態模式
+   ============================================================ */
+body.reduce-motion {
+  --image-blur: 0px !important;
+  --image-shift: 0px !important;
+}
+body.reduce-motion .frame img { transform: none !important; filter: grayscale(var(--rm-gray, 0)) !important; }
+body.reduce-motion .parallax { transform: none !important; }
+body.reduce-motion .layer { transition: opacity 600ms ease !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .line { transition-duration: 600ms; filter: none; transform: none; }
+}
